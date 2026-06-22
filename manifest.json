@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Mode Auditor",
+  "version": "2.0.0",
+  "description": "Audits a page for tracker exposure, fingerprinting signals, storage usage, and WebRTC/geolocation surface.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ghost Mode Auditor"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

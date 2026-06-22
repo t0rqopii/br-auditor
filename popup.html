@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ghost Mode Auditor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Browser Privacy Audit</p>
+        <h1>Ghost Mode Auditor</h1>
+        <p class="subcopy">
+          Scan the active tab for trackers, third-party requests, fingerprinting signals, storage use, and browser privacy exposure.
+        </p>
+      </div>
+      <div id="badge" class="badge">Ready</div>
+    </header>
+
+    <section class="panel metrics">
+      <div class="metric">
+        <span class="metric-label">Privacy risk</span>
+        <strong id="score">—</strong>
+        <small id="scoreHint">Run a scan to calculate the page score.</small>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Trackers</span>
+        <strong id="trackerCount">—</strong>
+        <small id="trackerHint">Detected tracker domains.</small>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Third-party</span>
+        <strong id="thirdPartyCount">—</strong>
+        <small id="thirdPartyHint">Unique external origins.</small>
+      </div>
+    </section>
+
+    <section class="panel actions">
+      <button id="scan" class="primary">Scan active tab</button>
+      <button id="copy" class="ghost" disabled>Copy report</button>
+    </section>
+
+    <section class="panel details">
+      <div class="section-head">
+        <h2>Report</h2>
+        <span id="timestamp" class="muted">No scan yet</span>
+      </div>
+
+      <div id="summary" class="summary empty">Run a scan to see what the page exposes.</div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Findings</h3>
+          <ul id="findingsList" class="list"></ul>
+        </article>
+        <article class="info-card">
+          <h3>Fingerprint surface</h3>
+          <ul id="fpList" class="list"></ul>
+        </article>
+      </div>
+
+      <details class="raw">
+        <summary>Raw scan data</summary>
+        <pre id="rawData">{}</pre>
+      </details>
+    </section>
+
+    <p id="error" class="error" aria-live="polite"></p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
