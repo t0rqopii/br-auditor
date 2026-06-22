@@ -4,7 +4,7 @@ Ghost Mode Auditor v2 is a Chrome extension that performs a **page-specific priv
 
 ## What it measures
 
-The extension now inspects:
+The extension inspects:
 - third-party origins loaded by the page,
 - tracker-like domains,
 - fingerprinting-related scripts and signals,
@@ -14,11 +14,9 @@ The extension now inspects:
 - secure-context status,
 - browser fingerprint surface such as timezone, languages, screen-related hints, device memory, and hardware concurrency.
 
-## Why the score now changes
+## Scoring
 
-The score is no longer based on browser features that every site sees.
-
-Instead, it is derived from:
+The score is derived from:
 - how many external origins the page loads,
 - whether those origins match known tracker patterns,
 - whether fingerprinting-related scripts are present,
@@ -103,26 +101,3 @@ It is still useful because it gives a visible, defensible summary of page exposu
 3. Click **Scan active tab**.
 4. Review the report.
 5. Click **Copy report** to save the JSON.
-
-## GitHub deployment
-
-This repository is ready to upload to GitHub as-is. A clean repo structure is:
-
-```text
-ghost-mode-auditor/
-├── manifest.json
-├── background.js
-├── popup.html
-├── popup.css
-├── popup.js
-├── README.md
-└── ARCHITECTURE.md
-```
-
-## Best way to present it in B.Cyber
-
-Frame it as:
-
-> A browser privacy audit extension that surfaces tracker exposure, fingerprinting indicators, and client-side privacy risk.
-
-That reads like a security project instead of a spoofing toy, which is the correct move.
